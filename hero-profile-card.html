@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .hero-emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .hero-name {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .superpower {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .stat-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .power-level {
+            background: linear-gradient(45deg, #ffa726, #ff6b6b);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .hero-bio {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .hero-bio-end {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+
+
+        /* Power Level Calculator Section */
+        .calculator-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .calculator-section h2 {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .calculator-section p {
+            color: white;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .calculator-btn {
+            background: linear-gradient(45deg, #ffa726, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .calculator-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-card {
+                padding: 30px 20px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-card">
+        <div class="hero-emoji" id="hero-emoji">🦸‍♂️</div>
+        
+        <h1 class="hero-name" id="hero-name">Super Hero</h1>
+        
+        <div class="superpower" id="superpower">⚡ Amazing Superpower ⚡</div>
+        
+        <div class="stats-container">
+            <div class="stat">
+                <div class="stat-icon">💪</div>
+                <div class="stat-label">Strength</div>
+                <div class="stat-value" id="strength-value">8</div>
+            </div>
+            
+            <div class="stat">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-label">Speed</div>
+                <div class="stat-value" id="speed-value">9</div>
+            </div>
+        </div>
+        
+        <div class="power-level" id="power-level">🔥 Power Level 43</div>
+        
+        <div class="hero-bio" id="hero-bio">
+            This amazing superhero saves the day with incredible courage and kindness! Always ready to help others and make the world a better place.
+        </div>
+        
+        <div class="hero-bio-end" id="hero-bio-end">
+            A true hero that everyone can count on! 🌟
+        </div>
+    </div>
+
+
+
+    <!-- Power Level Calculator Section -->
+    <div class="calculator-section">
+        <h2>🧮 Power Level Calculator</h2>
+        <p>🦸‍♂️ Calculate Custom Hero</p>
+        <p>Enter your own hero's name, strength, and speed to calculate their power level!</p>
+        <button class="calculator-btn" id="startCalculator">Start Calculator</button>
+    </div>
+    
+    <!-- Include the JavaScript file for the hero data and calculator -->
+    <script src="hero-calculator.js"></script>
+</body>
+</html>
